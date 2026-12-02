@@ -1,8 +1,8 @@
 {
-  "fecha": "2026-11-24T01:40:42.452Z",
-  "respaldo": "respaldos/2026-11-23-1795484442452",
-  "respaldados": { "vales": 37, "movimientos": 20, "soportes": 4, "cierres": 1, "creditoMovs": 5 },
-  "borrados": { "vales": 37, "movimientos": 20, "soportes": 4, "cierres": 1, "creditoMovs": 5 },
-  "contador": "reiniciado (próximo ticket 000001); antes iba en 37",
-  "conservados": { "users": 7, "logins": 6, "mesas": 26, "productos": 8, "menus": 1, "clientes": 5, "creditos": 6 }
+  "fecha": "2026-12-02T15:47:55.917Z",
+  "respaldo": "respaldos/2026-12-02-1796226475917",
+  "respaldados": { "arqueos": 21, "menus": 2, "cuentas": 2, "clientes": 5, "creditos": 6, "productos": 9 },
+  "borrados": { "arqueos": 21, "menus": 2, "cuentas": 2, "clientes": 5, "creditos": 6, "productos": 9 },
+  "contador": "reiniciado (próximo ticket 000001); antes iba en 0",
+  "conservados": { "users": 7, "logins": 6, "mesas": 26, "prefs": 1, "fotosPlatos": 4 }
 }
