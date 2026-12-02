@@ -17,6 +17,7 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - El reseteo de datos se hace solo desde aquí (con respaldo), **nunca** como función de la app, ni siquiera para admin.
 - No leer datos de producción con workflows ni rodear bloqueos de permisos. Los logs de las Actions son públicos: nunca imprimir datos personales.
 - Cada colección nueva necesita su regla en `firestore.rules` (ej. `cuentas` solo admin; `prefs/{uid}` solo el propio usuario).
+- Reinicio de datos (solo si él lo pide y confirma qué se borra): flujo único de GitHub Actions que respalda en `respaldos/<fecha>` y luego borra; se activa subiendo `scripts/reinicio-autorizado.txt` junto con el flujo y el script, y después se quitan los tres en un mismo commit dejando la constancia en `scripts/reinicio-resultado.json` (ver historial: reinicios del 22/11, 23/11 y 02/12/2026). El último dejó en blanco operación, menús, Mis cuentas, clientes, créditos y carta; conservó usuarios, mesas, datos del negocio, pestañas y fotos de platos.
 
 ## Cómo se hace cada cambio
 
@@ -47,7 +48,7 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 
 **Precios**
 - Un solo precio por cosa (el de mesa). Almuerzo base + proteína adicional; especial + especial adicional (por cada uno de más); precio adicional propio de cada entrada y de cada acompañamiento. La bebida del día no tiene costo y se puede repetir.
-- Domicilio e icopor: cargo por almuerzo (campo «Cargo por almuerzo» del menú, $2.000). Si el pedido no lleva almuerzo, se cobra una sola vez por pedido (línea automática). Para llevar en plato: sin cargo. El icopor ya va incluido en el cargo.
+- Domicilio e icopor: cargo por almuerzo (campo «Cargo por almuerzo» del menú, $2.000). La sección vieja «Recargos por almuerzo» de Datos del negocio se retiró (v1.114); `recargos()` solo queda para leer menús antiguos. Si el pedido no lleva almuerzo, se cobra una sola vez por pedido (línea automática). Para llevar en plato: sin cargo. El icopor ya va incluido en el cargo.
 
 **Pedidos y servicio**
 - Domicilio: primero se carga el pedido; al enviarlo se piden dirección, indicaciones especiales, nombre y teléfono (en ese orden).
