@@ -1,204 +1,133 @@
-# Casa Rosada POS: guía de instalación
+# Casa Rosada POS — guía de uso
 
-La app tiene dos partes:
+App del **Restaurante Casa Rosada Xuacha** para tomar pedidos, despachar en cocina, cobrar en caja, llevar domicilios, publicar el menú del día y controlar el dinero.
 
-- **La página** (`index.html`). Es lo que se abre en el celular, la tablet o el computador.
-- **La base de datos y los usuarios.** Se guardan en **Firebase** (de Google), que es gratis para el volumen de un restaurante. Así todos los equipos ven lo mismo en tiempo real, desde cualquier lugar.
+- **Dirección:** https://admincasarosada.github.io/appcasarosada/
+- **Datos:** se guardan en Firebase, en tiempo real. Todos los equipos ven lo mismo.
+- **Instalarla como app:**
+  - En Android (Chrome): menú ⋮ → «Agregar a pantalla principal».
+  - En iPhone (Safari): botón compartir → «Agregar a inicio».
+- **Versión:** sale arriba al lado del logo. Cuando hay una nueva, basta con recargar.
 
-Toma unos 20 minutos y solo se hace una vez.
+## Usuarios y roles
 
----
-
-## Paso 1. Crear el proyecto en Firebase
-
-1. Entre a **https://console.firebase.google.com** con una cuenta de Google del restaurante.
-2. Haga clic en **Crear proyecto**, póngale de nombre `casarosada-pos` y siga los pasos. Google Analytics no es necesario.
-3. En el menú izquierdo vaya a **Compilación → Authentication → Comenzar**. Active el método **Correo electrónico/contraseña** y guarde.
-4. Vaya a **Compilación → Firestore Database → Crear base de datos**:
-   - Ubicación: `southamerica-east1` (São Paulo) o `us-east1`.
-   - Modo: **producción**.
-5. Dentro de Firestore, abra la pestaña **Reglas**. Borre lo que hay, pegue todo el contenido del archivo `firestore.rules` y haga clic en **Publicar**.
-
-## Paso 2. Conectar la página con Firebase
-
-1. En Firebase, haga clic en el engranaje ⚙ → **Configuración del proyecto**. En **Tus apps**, toque el ícono **</>** (web).
-2. Ponga de nombre "POS" y registre la app. No marque Hosting.
-3. Firebase muestra un bloque `const firebaseConfig = { apiKey: ..., ... }`. Copie solo lo que está entre llaves.
-4. Abra `index.html` con el Bloc de notas y busque esta línea:
-   ```
-   const FIREBASE_CONFIG = null;
-   ```
-   Reemplácela por la configuración, así:
-   ```
-   const FIREBASE_CONFIG = {
-     apiKey: "AIza...",
-     authDomain: "casarosada-pos.firebaseapp.com",
-     projectId: "casarosada-pos",
-     storageBucket: "casarosada-pos.appspot.com",
-     messagingSenderId: "123456789",
-     appId: "1:123456789:web:abc123"
-   };
-   ```
-5. Guarde el archivo.
-
-> Esa configuración no es una contraseña: es normal que vaya en la página. La seguridad la dan los usuarios y las reglas del Paso 1.
-
-## Paso 3. Publicar la página en internet (gratis)
-
-La opción más fácil es **Netlify Drop**, donde solo se arrastra la carpeta:
-
-1. Entre a **https://app.netlify.com/drop** y cree una cuenta gratis.
-2. Arrastre la carpeta `casarosada-pos` completa al recuadro. Debe contener `index.html`, `manifest.json` y los íconos.
-3. Netlify le da una dirección del tipo `https://nombre-raro.netlify.app`. En **Site configuration → Change site name** puede cambiarla a algo como `casarosada-pos.netlify.app`.
-4. Cada vez que cambie `index.html`, vuelva a arrastrar la carpeta en **Deploys**.
-
-## Paso 4. Primer ingreso y usuarios
-
-1. Abra la dirección de la página. La primera vez aparece **Configuración inicial**. Cree ahí el administrador principal: nombre "Administrador P", usuario **AdminP** y su contraseña.
-2. Entre a **Administración → Usuarios y permisos → Nuevo usuario** y cree el resto:
-
-| Usuario | Rol |
+| Rol | Qué hace |
 |---|---|
-| AdminR | Administrador |
-| Mesero1 | Mesero |
-| Mesero2 | Mesero |
-| Mesero3 | Mesero |
+| **Administrador** | Todo: menú, precios, usuarios, permisos, caja, cuentas, reportes, publicar menú. |
+| **Caja** | Toma pedidos, cobra, resumen de domicilios, arqueo, ingresos y egresos, apertura y cierre, reportes, publicar menú. |
+| **Mesero** | Nuevo pedido, Mis pendientes y Editar pedidos. |
+| **Cocina** | Pantalla de cocina y «Se acabó». |
 
-3. En **Administración**, configure también:
-   - **Datos del negocio:** NIT, dirección y teléfono que salen en el ticket.
-   - **Mesas.**
-   - **Menú y precios.**
+**Usuarios y claves**
+- Solo el administrador crea usuarios y cambia contraseñas, en Administración → Usuarios. Los meseros no pueden cambiar claves.
+- El usuario no distingue mayúsculas; la contraseña sí.
+- Los permisos de cada rol se ajustan en Administración → Permisos.
 
-Al ingresar, el usuario no distingue mayúsculas: AdminP y adminp son lo mismo. La contraseña sí distingue mayúsculas.
+**Herramientas del administrador**
+- **👁 Ver como:** muestra la app tal como la ve otro usuario. Sale una barra azul con «↩ Volver a mi usuario». Si la usas fuera de la simulación, lo que registres queda en los datos reales a nombre de ese usuario.
+- **🧯 Simular operación real:** abre una copia de práctica que no toca los datos reales. Ahí se puede cargar una operación de ejemplo y recorrer todo el proceso. Se sale con «Terminar simulación».
 
-**Contraseñas:** solo los administradores las cambian, en **Usuarios y permisos → Cambiar clave**, sin necesidad de conocer la anterior. Si el usuario tiene la app abierta, se le cierra la sesión y debe ingresar con la nueva. Los meseros no tienen ninguna opción para cambiar contraseñas. **Eliminar** quita el acceso de un usuario; su nombre se conserva en los tickets y reportes anteriores. No se puede eliminar al único administrador ni a uno mismo.
+## Pestañas
 
-## Paso 5. Instalarla en celulares y tablets
+Caja y administración pueden ordenar las pestañas:
+- Toca 🔓 para desbloquearlas.
+- Arrastra cada pestaña a su lugar y agrega separadores con «＋ Separador».
+- Con «☁ Todos mis equipos» el mismo orden se ve en el PC, el celular y la tablet.
 
-- **Android (Chrome):** abra la dirección → menú ⋮ → **Agregar a pantalla principal**.
-- **iPhone (Safari):** abra la dirección → botón compartir → **Agregar a inicio**.
+En el PC todas las pestañas caben en una sola fila; en el celular la barra se desliza.
 
-Queda como un ícono más, igual que una app.
+## Menú del día (Administración → Menú del día)
 
----
+**Opciones (hasta 3)**
+- Cada opción tiene su proteína, sus entradas, sus acompañamientos (con su ensalada) y sus bebidas del día.
+- Con «＋» se agregan filas y con «−» se quitan. «Quitar opción» y «＋ Agregar opción» manejan las opciones.
 
-## Roles y permisos
+**Especiales a la plancha (hasta 3)**
+- De cada especial solo se escribe la proteína.
+- Los tres comparten las entradas, los acompañamientos (el cliente elige 2 más la ensalada) y las bebidas.
 
-| Función | Administrador | Cajero | Mesero | Cocina |
-|---|:-:|:-:|:-:|:-:|
-| Ver mesas y tomar pedidos | ✅ | ✅ | ✅ | — |
-| Imprimir ticket y comanda | ✅ | ✅ | ✅ | — |
-| Pantalla de cocina | ✅ | — | — | ✅ |
-| Cobrar tickets | ✅ | ✅ | — | — |
-| Quitar productos ya enviados (con motivo) | ✅ | — | — | — |
-| Anular tickets (con motivo) | ✅ | — | — | — |
-| Ingresos y egresos: registrar y corregir lo propio del día | ✅ | ✅ | — | — |
-| Ingresos y egresos: editar cualquiera y anular | ✅ | — | — | — |
-| Reportes del día | ✅ | ✅ | — | — |
-| Reportes de otras fechas | ✅ | — | — | — |
-| Menú, precios, mesas y usuarios | ✅ | — | — | — |
+**Botones en cada fila**
+- **$ adic.:** precio si el cliente pide una porción de más de esa entrada o de ese acompañamiento.
+- **×2:** si ese acompañamiento se puede pedir doble (en lugar de otro). Se apaga en los que no, por ejemplo la torta: así solo se puede pedir como adicional.
+- **📸:** cómo se ve ese plato. Solo se usa para generar la imagen con Gemini o ChatGPT; no sale en el menú.
 
-Los permisos se controlan **también en el servidor** con `firestore.rules`. Aunque alguien manipule la página, un mesero no puede cobrar, anular ni cambiar precios del menú.
+**Precios**
+- Un solo precio por cosa, sin importar el servicio.
+- Almuerzo (cualquier opción) y proteína adicional, que se cobra por la 2.ª proteína o por la porción doble.
+- Especial y especial adicional, que se suma por cada especial de más.
+- La bebida del día va incluida y se puede repetir sin costo.
 
-## Cómo funciona el ticket
+**Domicilio e icopor**
+- «Cargo por almuerzo», por defecto $2.000. Se suma a cada almuerzo que va a domicilio o para llevar en icopor; el icopor ya va incluido.
+- Si el pedido no lleva almuerzo, por ejemplo solo gaseosas, el cargo se cobra una sola vez por pedido.
+- Para llevar en plato no tiene cargo.
 
-1. El mesero toca la mesa, agrega productos (con notas como "sin cebolla") y toca **Enviar a cocina**. Se crea el **ticket con número consecutivo** y el pedido aparece en la pantalla de cocina, con un aviso sonoro.
-2. Si la mesa pide algo más, se agrega al **mismo ticket**. En cocina aparece marcado como "NUEVO".
-3. Cocina marca el pedido como **Empezar → Listo → Entregado**. En el plano de mesas aparece la etiqueta "LISTO".
-4. Cuando el cliente pide la cuenta, el mesero toca **Pidió la cuenta** (la mesa se pone naranja) e imprime el **ticket del cliente con código QR**.
-5. En caja se **escanea el QR** con la cámara o con un lector de códigos USB, o se escribe el número. Se elige el medio de pago y se confirma. El ticket queda **PAGADO** con fecha, hora, medio y quién cobró.
-6. Si alguien presenta un ticket ya pagado o anulado, la caja lo ve de inmediato con el sello correspondiente.
-7. Los tickets **nunca se borran**: solo el administrador los anula, con motivo, y todo queda en reportes.
+## Tomar un pedido (Nuevo pedido)
 
-## Nueva solicitud (toma de pedidos)
+**1. Elegir el servicio:** mesa, domicilio, para llevar en icopor, para llevar en plato o productos varios.
 
-1. **Elegir el servicio:** Servicio a la mesa, Domicilio, Para llevar en icopor, Para llevar en plato o Productos varios. Aquí no se muestran precios; los recargos de cada modalidad se suman solos en el ticket.
-2. **Mesa:** se abre el plano del piso; una mesa libre inicia el pedido y una ocupada abre su ticket para editarlo.
-3. **Armar el ticket:** almuerzos y productos. El total aparece en el ticket.
-4. **Editar:** el mesero puede agregar adicionales en cualquier momento y quitar lo que cocina aún no ha despachado (con motivo, que queda en el historial de caja). Si el ticket queda sin productos, se anula solo.
-5. **Todo termina en caja:** cada ticket aparece en Caja desde que se crea y solo sale de ahí al cobrarse o anularse. Caja avisa si quedan tickets de días anteriores sin cerrar.
+**2. Armar el almuerzo, en este orden:**
+- Opción (o especial).
+- Entrada: aparecen solo las de esa opción. Con «➕ Entrada adicional» se agregan más, con su precio.
+- Acompañamientos:
+  - Botones Agregar, Doble, Adicional y Sin.
+  - Máximo 2 porciones más la ensalada. Lo que pase de ahí va como adicional, con su precio.
+- Bebida.
+- Si piden 2 proteínas, el plato sale con lo de la primera opción elegida y la segunda se cobra como proteína adicional.
 
-## Modo de pruebas (solo administrador)
+**3. Domicilios:**
+- Primero se carga el pedido.
+- Al enviarlo se piden los datos en este orden: dirección (obligatoria), indicaciones especiales, nombre y teléfono.
+- Si el teléfono ya está guardado, los demás datos se llenan solos.
 
-El botón **🧪 Modo de pruebas** del encabezado abre una copia de práctica con un menú estándar y las mesas de los dos pisos. Con **"Ver como"** se cambia entre administrador, meseros (Andrés, Tania, Mateo), cocina y caja para recorrer todo el proceso en un solo equipo. Nada de lo que se registre ahí pasa al sistema real. **↺ Reiniciar datos** borra lo de prueba y **Salir de pruebas** vuelve al sistema real.
+**4. Editar pedidos:** cada mesero ve sus pedidos abiertos y los puede cambiar hasta que se envían a caja.
 
-## Atención: cocina, servido y envío a caja
+## Cocina
 
-- **Cocina** ve solo los pedidos por despachar: mesas, mostrador y domicilios. Cada pedido muestra el tipo de servicio, el número de mesa o la dirección, las notas y los ajustes de cada plato, y un cronómetro.
-- **DESPACHAR:** al sacar el plato o la caja, cocina presiona DESPACHAR y elige quién lo recibe (los meseros activos u "Otro"). Ese dato queda en el historial del ticket y en reportes.
-- **Cronómetro:** cada pedido muestra la hora de carga y el tiempo transcurrido. Se pone naranja a los 15 min y rojo a los 25 min. Se detiene cuando el mesero marca **✓ Servido** (mesa) o **✓ Entregado** (domicilio o mostrador). Si se agregan adicionales después de servir, van a cocina y su cronómetro corre aparte.
-- **Enviar a caja:** cuando el cliente se va, o el domiciliario regresa, el mesero presiona **💵 Enviar a caja**. La mesa queda libre y el pedido deja de aparecerle. En caja queda marcado como "ENVIADO A CAJA" para cobrarlo.
-- **Caja** muestra el historial de atención de cada ticket: quién lo tomó, quién lo recibió de cocina, cuánto esperó el cliente, quién lo envió a caja y quién cobró.
-- Los nombres que aparecen al despachar son los de los usuarios con rol Mesero. Se cambian en Administración → Usuarios (✎ junto al nombre).
+- Cada pedido sale en secciones: ENTRADAS · PROTEÍNAS con acompañamientos · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR. Cada plato aparece exactamente como va armado.
+- «Por sacar ahora» resume lo que falta despachar.
+- El botón **DESPACHAR** cambia de color según el tiempo de espera. Al tocarlo se elige quién recibe el pedido.
+- Lo que se pide después, en la misma mesa, sale en ADICIONALES con «Ya servido: …».
+- Del domicilio, cocina solo ve el nombre y la dirección.
+- **Se acabó:** cocina marca lo que se agotó y deja de ofrecerse al instante.
 
-## Domicilios
+## Caja
 
-**Pestaña 🛵 Domicilios** (administración, caja y meseros):
-- **En cocina:** domicilios pendientes de despacho, con cronómetro.
-- **Listos para entregar:** cocina ya los despachó; muestra quién los lleva.
-- **Entregado · cerrar:** el domiciliario indica cómo pagó el cliente (Efectivo, QR o Crédito) y el domicilio pasa a caja, donde se confirma el pago (si fue por QR, se elige la cuenta donde llegó).
-- **Cerrados hoy:** historial del día con quién entregó, pago reportado, tiempo y estado en caja.
+- **Caja:** muestra cada pedido con su línea de tiempo según el servicio, quién lo tomó y lo que se sirvió en cada plato.
+  - Se cobra sin salir de la pantalla.
+  - «N por cobrar» filtra los listos para cobrar.
+  - En los domicilios se ven dirección, indicaciones, nombre y teléfono para copiarlos.
+- **Resumen domicilios:** efectivo por domiciliario, con cada domicilio entregado y el botón «💵 Pago recibido». También muestra los pagos por QR y los que pagan más tarde.
+- **Arqueo:** conteo de monedas y billetes con − y +.
+- **Mesas en tiempo real:** estado de cada mesa.
 
+## Dinero
 
-- **Crear un domicilio:** en **Mesas**, botón **🛵 Nuevo domicilio**. Disponible para administradores, cajeros y meseros.
-- **Datos que se piden:** celular, nombre, dirección, barrio o indicaciones y, si aplica, el valor del domicilio (envío).
-- **Clientes conocidos:** si el cliente autoriza guardar sus datos (Ley 1581 de 2012), la próxima vez basta con escribir su celular y se cargan solos.
-- **Precios:** el domicilio se cobra con los precios para llevar.
-- **Cocina:** lo ve marcado con 🛵 y la dirección. Al terminar, lo marca como **Despachado**.
-- **Caja:** como todo pedido, pasa por caja para el cobro y el medio de pago. Se puede filtrar por Mesas, Mostrador o Domicilios.
-- **Reportes:** muestran las ventas por tipo de servicio (mesas, para llevar y domicilios), con número de tickets, ventas, ticket promedio y porcentaje.
+- **Ingresos y egresos** (admin y caja):
+  - Registra todo lo que entra y sale, por cuenta.
+  - Cada cobro en caja se registra solo.
+  - Las provisiones («Por ejecutar») muestran el saldo proyectado.
+- **Apertura y cierre:** saldo inicial del día, arqueo y cierre.
+- **Mis cuentas** (solo admin):
+  - Hoja diaria con los saldos de efectivo y bancos.
+  - Las provisiones (cuentas por pagar) no descuentan hasta marcarlas «✓ Pagada».
+  - Con «Traer saldos del día anterior» se pasan los saldos y las provisiones pendientes.
+- **Créditos** (solo admin): clientes que pagan después.
+- **Reportes:** ventas por servicio, ticket promedio y movimientos.
 
-## Ingresos y egresos
+## Publicar menú (admin y caja)
 
-En la pestaña **Ingresos y egresos** (administrador y cajero) se registra todo el dinero que entra y sale.
+- Genera la imagen del menú del día para WhatsApp e Instagram, con varios formatos. El principal es «Clásico con fotos».
+- Lleva las opciones numeradas y el tablero «A domicilio» con «Cualquier opción» y los especiales por 1, 2 o 3 proteínas. Los precios ya incluyen el cargo de domicilio.
+- Trae los botones «¡Ven hoy, te esperamos!» y «¡Pídelo ya!». Estos textos y la frase comercial se cambian en los datos de Publicar menú.
+- Fotos de los platos:
+  1. Se copia el prompt y se pega en Gemini o ChatGPT.
+  2. La imagen que devuelven se sube con «Subir imagen terminada».
+  3. La app toma solo la comida y la pega en su menú, con la letra y los precios correctos.
+- «Margen para estados de WhatsApp» evita que el estado tape partes del menú.
 
-**Para empezar:** registre un ingreso con concepto **"Saldo inicial"** en cada cuenta (Efectivo, Davivienda, Banco de Bogotá, Nequi) con el dinero que hay hoy.
+## Importante
 
-**Datos de cada registro**
-- **Tipo:** ingreso o egreso.
-- **Estado:**
-  - **Ejecutado:** el dinero ya entró o ya salió.
-  - **Por ejecutar:** provisión de algo que aún no ha pasado, por ejemplo el arriendo del fin de mes o el pago de un evento.
-- **Fecha** del movimiento, o fecha esperada si es una provisión.
-- **Valor.**
-- **Concepto.**
-- **De dónde viene** (ingresos) o **responsable** (egresos).
-- **Cuenta.**
-- Opcionales: soporte y observaciones.
-
-**Resumen de saldos (parte de arriba)**
-- **Saldo real (sin provisiones):** lo que debería haber hoy en efectivo y en cada banco. Solo suma lo ejecutado, desde el inicio.
-- **Saldo proyectado (con provisiones):** saldo real + ingresos por recibir − gastos por pagar.
-- Una tabla por cuenta muestra saldo real, por recibir, por pagar y saldo proyectado, con subtotal de bancos y total general.
-- Si una provisión pasó su fecha sin ejecutarse, aparece una alerta y la marca **VENCIDA**.
-
-**Movimiento del período:** ingresos y egresos del rango de fechas elegido, separados en reales, provisionados y total con provisiones. Los "Saldo inicial" no se cuentan como ingresos del período.
-
-**Ejecutar una provisión:** el botón **✔ Ejecutar** pide la fecha real, el valor real (puede ser distinto al provisionado) y la cuenta. Desde ese momento pasa al saldo real. El valor y la fecha provisionados quedan guardados.
-
-**Otros botones**
-- **Cada cobro en caja se registra solo** como ingreso ejecutado en la cuenta elegida (concepto "Venta del restaurante", con el número de ticket).
-- **Sincronizar ventas** completa, sin duplicar, los tickets pagados que hayan quedado sin ingreso (por ejemplo, por una falla de internet al cobrar).
-- **Excel (CSV)** descarga los registros del período.
-
-Los registros no se borran: el administrador los anula con motivo.
-
-## Impresión
-
-La app usa la impresión normal del navegador. Funciona con impresoras térmicas de 80 mm que estén instaladas en el equipo (USB, red o Bluetooth en Android con la app del fabricante). En el cuadro de impresión elija la impresora térmica y tamaño 80 mm.
-
-## Importante: el ticket no es factura
-
-El ticket es un **documento interno de control**. Para la DIAN, las ventas deben soportarse con factura electrónica o documento equivalente POS electrónico, emitido por un proveedor habilitado. Ese será el paso de integración contable.
-
-## Próximos módulos planeados
-
-- Tiquetera prepagada y créditos de clientes conocidos (saldo, abonos, cupo).
-- Base de datos de clientes, con autorización de Habeas Data.
-- Integración con software contable / facturación electrónica.
-
-
-## Novedades v1.24.0
-- **Modo mesero (administración y caja):** botón «🍽 Activar/Desactivar modo mesero» arriba. Encendido muestra Nueva solicitud, En curso y Cocina para tomar y despachar pedidos como cualquier mesero; apagado solo se ven las pestañas propias del rol. Los pedidos quedan a nombre del usuario que los toma.
-- **Estado de solicitudes:** nueva columna «⏰ Pendientes de cobrar» con la fecha en que se pidió el servicio (tickets de días anteriores sin cerrar), «Cobrados hoy» incluye tickets viejos cobrados hoy, y abajo el plano en vivo de Piso 1 y Piso 2.
-- **Domicilios pagados por QR / llave:** al cerrar el domicilio se muestra el QR del negocio y la llave para que el cliente pague, y el botón «📷 Tomar foto del soporte» guarda la foto como evidencia. En Caja aparece «📎 Ver soporte». El QR, la llave y la cuenta de destino se configuran en Administración → Datos del negocio.
+- Los tickets son control interno; **no son factura**. Para la DIAN las ventas se soportan con factura electrónica o documento equivalente POS.
+- Los tickets no se borran: el administrador los anula con un motivo.
+- Los reinicios de datos no se hacen desde la app. Se hacen con respaldo, desde el repositorio.
