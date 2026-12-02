@@ -1,0 +1,62 @@
+# Casa Rosada POS — guía para Claude
+
+App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Quien pide los cambios es Juan Sebastián (admin del restaurante): se le habla **de tú**, en español, sin tecnicismos.
+
+## Dónde vive todo
+
+- **Código:** un solo archivo `index.html` (JavaScript sin frameworks, estado global `S`). Repo `admincasarosada/appcasarosada`.
+- **Publicación:** GitHub Pages → https://admincasarosada.github.io/appcasarosada/ (se publica solo al hacer push a `main`).
+- **Datos y usuarios:** Firebase (Firestore + Authentication). Reglas en `firestore.rules`; se publican solas con la Action «Publicar reglas de Firebase» (secreto `FIREBASE_SERVICE_ACCOUNT`).
+- **Avisos push:** Cloudflare Worker en `push/` (Action «Servidor de notificaciones»; secretos `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+- `GUIA.md` es la guía de instalación original (noviembre): **está desactualizada**; no tomarla como fuente de cómo funciona hoy.
+
+## Reglas de seguridad (no negociables)
+
+- Nunca poner contraseñas, llaves ni tokens en el código ni pegarlos en el chat: solo en secretos de GitHub.
+- Los meseros no pueden cambiar contraseñas; solo el administrador.
+- El reseteo de datos se hace solo desde aquí (con respaldo), **nunca** como función de la app, ni siquiera para admin.
+- No leer datos de producción con workflows ni rodear bloqueos de permisos. Los logs de las Actions son públicos: nunca imprimir datos personales.
+- Cada colección nueva necesita su regla en `firestore.rules` (ej. `cuentas` solo admin; `prefs/{uid}` solo el propio usuario).
+
+## Cómo se hace cada cambio
+
+1. Editar `index.html`.
+2. Probar en local con Playwright: copiar `index.html` a una carpeta de pruebas cambiando `const FIREBASE_CONFIG = {…}` por `const FIREBASE_CONFIG = null;` (usa el almacenamiento local de demostración), servir con `python3 -m http.server` y entrar con usuario `admin` / clave `admin123` (solo existe en la demostración). Revisar errores de consola (`pageerror`) y tomar capturas en PC (1300 px) y celular (390 px).
+3. Subir la versión en los tres lugares: `APP_VERSION` / `APP_FECHA` en `index.html`, `version.json` y `CACHE` en `sw.js` (casarosada-pos-vNNN).
+4. Commit «vX.Y.Z: qué cambió» y push a `main`.
+5. Revisar que el despliegue de Pages terminó bien (`gh run list`). Si falla con error 500 de GitHub, re-ejecutarlo (`gh run rerun <id>`).
+6. Enviarle capturas y un resumen corto en español.
+
+## Convenciones del código
+
+- Acciones en `accion` vía `Object.assign(accion,{…})`. Esos bloques deben ir **después** de la definición de `accion` (se ubican antes de `/* ===================== PUBLICAR MENÚ`), o la app no carga.
+- `render()`, `modal()`, `confirmar()`, `toast()`. Los textos explicativos llevan la clase `expl`: se ocultan y se ven con el ícono «i» de su tarjeta (`montarAyudas`).
+- Dos almacenes con la misma interfaz: `DemoStore` (local) y `FireStore`. «Simular operación real» usa colecciones de ensayo (`ENSAYO_COLS`) y se activa en `config/negocio.ensayo`.
+- «👁 Ver como» (solo admin) muestra la app como otro usuario; dentro de la simulación no toca datos reales.
+- Los botones nunca deben moverse de su lugar (si un texto es largo, se ajusta el texto).
+
+## Decisiones de negocio vigentes
+
+**Menú del día (desde v1.111, «por opciones»)**
+- Hasta 3 opciones; cada una con su proteína, entradas, acompañamientos (con su ensalada) y bebidas del día. Se pueden agregar o quitar filas y opciones.
+- Hasta 3 especiales a la plancha que comparten entradas, acompañamientos (el cliente elige 2 + ensalada) y bebidas.
+- Si piden 2 proteínas de opciones distintas, el plato sale con lo de la primera opción elegida; la segunda se cobra como «proteína adicional».
+- Acompañamientos: máximo 2 porciones + 1 ensalada. Botones Agregar / Doble / Adicional / Sin. «×2» en la carga del menú define si se puede pedir doble (ej. la torta no); si no, va como adicional y se cobra aparte.
+- 📸 en cada fila: detalle de cómo se ve el plato, solo para el prompt de imagen (no sale en el menú).
+- Datos: `sopaDe`, `acompDe`, `bebIncDe` marcan la opción (0, 1, 2) o `ESPG` (8) = especiales. Menús anteriores sin esos campos se leen como comunes.
+
+**Precios**
+- Un solo precio por cosa (el de mesa). Almuerzo base + proteína adicional; especial + especial adicional (por cada uno de más); precio adicional propio de cada entrada y de cada acompañamiento. La bebida del día no tiene costo y se puede repetir.
+- Domicilio e icopor: cargo por almuerzo (campo «Cargo por almuerzo» del menú, $2.000). Si el pedido no lleva almuerzo, se cobra una sola vez por pedido (línea automática). Para llevar en plato: sin cargo. El icopor ya va incluido en el cargo.
+
+**Pedidos y servicio**
+- Domicilio: primero se carga el pedido; al enviarlo se piden dirección, indicaciones especiales, nombre y teléfono (en ese orden).
+- Cocina ve del domicilio solo nombre y dirección. Caja ve los 4 datos junto a la línea de tiempo.
+- Cocina: secciones ENTRADAS · PROTEÍNAS con acompañamientos · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR; cada plato exactamente como va armado; botón DESPACHAR con color por tiempo; las rondas posteriores van en ADICIONALES con «Ya servido».
+- «Caja» (antes «Estado de solicitudes») cobra sin salir del módulo; «Resumen domicilios» lleva el efectivo por domiciliario con «💵 Pago recibido».
+- «Editar pedidos»: se editan hasta que se envían a caja.
+
+**Otros módulos**
+- Mis cuentas (solo admin): hoja diaria de efectivo y bancos; provisiones (por pagar) que no mueven el saldo hasta marcarlas «✓ Pagada»; se traen al día siguiente.
+- Pestañas: orden y separadores por usuario (colección `prefs`), sincronizados entre equipos; en PC todas en una sola fila.
+- Publicar menú: formato «Clásico con fotos» con letra grande, tarjetas en blanco pastel, opciones numeradas («Opción 1: …»), tablero «A domicilio» con «Cualquier opción» y especiales por 1/2/3 proteínas, y botones «¡Ven hoy, te esperamos!» / «¡Pídelo ya!» (editables).
