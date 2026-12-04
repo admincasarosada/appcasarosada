@@ -16,7 +16,7 @@ App del **Restaurante Casa Rosada Xuacha** para tomar pedidos, despachar en coci
 | **Administrador** | Todo: menú, precios, usuarios, permisos, caja, cuentas, reportes, publicar menú. |
 | **Caja** | Toma pedidos, cobra, resumen de domicilios, arqueo, Caja del día, ingresos y egresos, reportes, publicar menú. |
 | **Mesero** | Nuevo pedido, Mis pendientes y Editar pedidos. |
-| **Cocina** | Pantalla de cocina y «Se acabó». |
+| **Cocina** | Pantalla de cocina, «Se acabó» e «Historial». |
 
 **Usuarios y claves**
 - Solo el administrador crea usuarios y cambia contraseñas, en Administración → Usuarios. Los meseros no pueden cambiar claves.
@@ -85,6 +85,8 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 **4. Editar pedidos:** cada mesero ve sus pedidos abiertos y los puede cambiar hasta que se envían a caja.
 
+**5. Enviar a caja:** se toca «💵 Enviar a caja» y el pedido pasa de una vez, sin ventana. Si el cliente paga con crédito, eso se elige solo en caja al cobrar (los domiciliarios tampoco reportan crédito).
+
 ## Cocina
 
 - Cada pedido sale en secciones: ENTRADAS · PROTEÍNAS con acompañamientos · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR. Cada plato aparece exactamente como va armado.
@@ -92,16 +94,18 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 - El botón **DESPACHAR** cambia de color según el tiempo de espera. Al tocarlo se elige quién recibe el pedido.
 - Lo que se pide después, en la misma mesa, sale en ADICIONALES con «Ya servido: …».
 - Del domicilio, cocina solo ve el nombre y la dirección.
+- **Historial:** lo que cocina despachó hoy y a quién se lo entregó (hora, ticket, pedido, lo que salió). Se reinicia cada día.
 - **Se acabó:** cocina marca lo que se agotó y deja de ofrecerse al instante.
 
 ## Caja
 
 - **Registrar Pago** (antes «Caja»): muestra cada pedido con su línea de tiempo según el servicio, quién lo tomó y lo que se sirvió en cada plato.
   - Se cobra sin salir de la pantalla.
+  - Caja y admin pueden actualizar cualquier paso de la línea de tiempo (por ejemplo, si el mesero está ocupado y el cliente ya va a pagar): se toca el paso («👆 Toque para actualizar estado») y se elige del personal a quién se entregó, quién lo sirvió o quién lo lleva. Los pasos anteriores que falten se marcan solos. Si un paso se marcó por error, al tocarlo se puede «↩ Devolver» (se devuelven también los que siguen). Todo queda en la trazabilidad.
   - «N por cobrar» filtra los listos para cobrar.
   - En los domicilios se ven dirección, indicaciones, nombre y teléfono para copiarlos.
   - El «Resumen del pedido» sale igual que en cocina (ENTRADAS · PROTEÍNAS · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR), sin precios. «📋 Ver/Editar pedido» (azul) abre el ticket. Para cobrar se toca «En caja por cobrar» en la línea de tiempo.
-  - **Cobro rápido:** el ticket sale en el mismo orden, con el precio de cada cosa. Si pagan por separado, se toca lo que paga cada persona (cada unidad por aparte), se elige efectivo, Davivienda QR o crédito y «✂️ Cobrar lo marcado». Lo pagado queda tachado y se ve el saldo pendiente. El ticket se cierra solo cuando el saldo llega a $0. Si uno paga todo (o lo que falta): «✅ TOTALIZAR CUENTA». Con pagos por partes el ticket ya no se edita, y solo admin lo puede anular (se anulan también los pagos).
+  - **Cobro rápido:** el ticket sale en el mismo orden, con el precio de cada cosa. Si pagan por separado, se toca lo que paga cada persona (cada unidad por aparte), se elige efectivo, Davivienda QR o crédito y «✂️ Cobrar lo marcado» (los dos botones, «Cobrar lo marcado» y «TOTALIZAR CUENTA», van lado a lado). Lo pagado queda tachado y se ve el saldo pendiente. El ticket se cierra solo cuando el saldo llega a $0. Si uno paga todo (o lo que falta): «✅ TOTALIZAR CUENTA». Con pagos por partes el ticket ya no se edita, y solo admin lo puede anular (se anulan también los pagos).
 - **Resumen domicilios:** efectivo por domiciliario, con cada domicilio entregado y el botón «💵 Pago recibido». También muestra los pagos por QR y los que pagan más tarde. En cada domicilio se ven el nombre, la dirección, las indicaciones y el teléfono, para cuadrar con el domiciliario.
 - **Arqueo:** conteo de monedas y billetes con − y +.
 - **Mesas en tiempo real:** estado de cada mesa.
@@ -131,6 +135,8 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 - «Margen para estados de WhatsApp» evita que el estado tape partes del menú.
 
 ## Importante
+
+- Las instrucciones y tips de cada pantalla están detrás del ícono **«?»** en la esquina de cada tarjeta o ventana: en PC salen al pasar el cursor; en el celular, al tocarlo.
 
 - Los tickets son control interno; **no son factura**. Para la DIAN las ventas se soportan con factura electrónica o documento equivalente POS.
 - Los tickets no se borran: el administrador los anula con un motivo.

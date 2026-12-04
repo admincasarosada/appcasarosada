@@ -31,7 +31,7 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 ## Convenciones del código
 
 - Acciones en `accion` vía `Object.assign(accion,{…})`. Esos bloques deben ir **después** de la definición de `accion` (se ubican antes de `/* ===================== PUBLICAR MENÚ`), o la app no carga.
-- `render()`, `modal()`, `confirmar()`, `toast()`. Los textos explicativos llevan la clase `expl`: se ocultan y se ven con el ícono «i» de su tarjeta (`montarAyudas`).
+- `render()`, `modal()`, `confirmar()`, `toast()`. Los textos explicativos llevan la clase `expl`: se ocultan detrás del ícono «?» de su tarjeta o ventana (`montarAyudas`): en PC salen al pasar el cursor, en celular al tocar. Todo tip nuevo va con `expl`, nunca visible.
 - Dos almacenes con la misma interfaz: `DemoStore` (local) y `FireStore`. «Simular operación real» usa colecciones de ensayo (`ENSAYO_COLS`) y se activa en `config/negocio.ensayo`.
 - «👁 Ver como» (solo admin) muestra la app como otro usuario; dentro de la simulación no toca datos reales.
 - Los botones nunca deben moverse de su lugar (si un texto es largo, se ajusta el texto).
@@ -58,6 +58,10 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - Cobro rápido por partes (v1.116): cada unidad se marca y se paga aparte (`vales.parciales`: {n, keys "ix.k", valor, medio, credito?}); movimiento `vale-<id>-p<n>`; el ticket pasa a pagado («Dividido», `porPartes`) solo cuando el saldo es $0. «TOTALIZAR CUENTA» paga todo o lo que falta. Con parciales no se edita el ticket y solo admin anula (anula también sus movimientos y cargos de crédito). El modal viejo «Dividir cuenta» ya no se ofrece.
 - Clientes de domicilio: búsqueda por nombre/teléfono/dirección/WhatsApp; varias direcciones (`clientes.dirs`, la última primero), `pedidos` y `ultimoPedido`. Id del cliente = teléfono, o `wa-<usuario>` si no hay número, o `n-<nombre>`. El campo `tel` guarda el número o el usuario de WhatsApp. Dos direcciones = dos pedidos, con «Mismo cliente, otra dirección» en Nuevo pedido. Resumen domicilios muestra nombre, dirección, indicaciones y teléfono en cada domicilio. «Resumen domicilios» lleva el efectivo por domiciliario con «💵 Pago recibido».
 - «Editar pedidos»: se editan hasta que se envían a caja.
+- «Enviar a caja» va directo, sin ventana (v1.117). El crédito se elige solo en caja al cobrar; los domiciliarios ya no reportan «Crédito» (`PAGOS_DOMI`).
+- Línea de tiempo editable por caja y admin (v1.117, `accion.ltPaso`): cada paso marca (eligiendo persona con `elegirPersona`, y completando los anteriores) o se devuelve (devuelve también los siguientes). Se registra en `vales.cambiosEstado` y sale en la trazabilidad.
+- Cocina tiene la pestaña «Historial» (vista `histcocina`): lo despachado hoy y a quién se entregó, solo el día en curso.
+- Cobro rápido: «Cobrar lo marcado» y «TOTALIZAR CUENTA» lado a lado (`.cb-btns`); el primero siempre visible, apagado si no hay nada marcado.
 
 **Otros módulos**
 - **Caja del día** (vista `cierre`, desde v1.115; antes «Apertura y cierre»): apertura con arqueo (avisa si no coincide con el último cierre), botones «➖ Salida / ➕ Entrada de dinero» con categorías fijas (`categoria` en `movimientos`: cocina, servicios, transporte, aseo, adelanto, otros / base, evento, arriendo, otro), «🔁 Pasar entre caja y banco» (`traslado:true`, par de movimientos, no es gasto ni ingreso), turnos con «quién trabajó hoy» (`cierres/{fecha}.trabajan`) y aviso de si alcanza, cierre contado sin cifra prellenada con diferencia, resultado y base para mañana, resumen para Leidy (copiar / WhatsApp) y últimos 7 días. Resultado del día = ventas + otras entradas (sin aportes a la caja) − todas las salidas (incluye turnos y adelantos). Los adelantos cuentan como nómina y se descuentan al pagar turnos.
