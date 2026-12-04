@@ -77,8 +77,11 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 **3. Domicilios:**
 - Primero se carga el pedido.
-- Al enviarlo se piden los datos en este orden: dirección (obligatoria), indicaciones especiales, nombre y teléfono.
-- Si el teléfono ya está guardado, los demás datos se llenan solos.
+- Al enviarlo se piden los datos en este orden: dirección (obligatoria), indicaciones especiales, nombre y «teléfono o usuario de WhatsApp» (si WhatsApp no muestra el número, se escribe el nombre que sale).
+- Arriba está «🔎 Buscar cliente»: con 2 letras busca por nombre, teléfono, dirección o WhatsApp y muestra cuántos pedidos ha hecho y cuándo fue el último. Al tocarlo se llenan los datos.
+- Si el cliente tiene varias direcciones salen como botones (la última que usó primero). «＋ Otra dirección» agrega una nueva, que queda guardada.
+- Si pide a dos direcciones, son dos pedidos. Después de enviar el primero, en «Nuevo pedido» aparece «Mismo cliente, otra dirección» para abrir el segundo con el cliente ya puesto.
+- Solo se guardan y aparecen en la búsqueda los clientes que autorizan guardar sus datos (Ley 1581).
 
 **4. Editar pedidos:** cada mesero ve sus pedidos abiertos y los puede cambiar hasta que se envían a caja.
 
@@ -97,7 +100,9 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
   - Se cobra sin salir de la pantalla.
   - «N por cobrar» filtra los listos para cobrar.
   - En los domicilios se ven dirección, indicaciones, nombre y teléfono para copiarlos.
-- **Resumen domicilios:** efectivo por domiciliario, con cada domicilio entregado y el botón «💵 Pago recibido». También muestra los pagos por QR y los que pagan más tarde.
+  - El «Resumen del pedido» sale igual que en cocina (ENTRADAS · PROTEÍNAS · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR), sin precios. «📋 Ver/Editar pedido» (azul) abre el ticket. Para cobrar se toca «En caja por cobrar» en la línea de tiempo.
+  - **Cobro rápido:** el ticket sale en el mismo orden, con el precio de cada cosa. Si pagan por separado, se toca lo que paga cada persona (cada unidad por aparte), se elige efectivo, Davivienda QR o crédito y «✂️ Cobrar lo marcado». Lo pagado queda tachado y se ve el saldo pendiente. El ticket se cierra solo cuando el saldo llega a $0. Si uno paga todo (o lo que falta): «✅ TOTALIZAR CUENTA». Con pagos por partes el ticket ya no se edita, y solo admin lo puede anular (se anulan también los pagos).
+- **Resumen domicilios:** efectivo por domiciliario, con cada domicilio entregado y el botón «💵 Pago recibido». También muestra los pagos por QR y los que pagan más tarde. En cada domicilio se ven el nombre, la dirección, las indicaciones y el teléfono, para cuadrar con el domiciliario.
 - **Arqueo:** conteo de monedas y billetes con − y +.
 - **Mesas en tiempo real:** estado de cada mesa.
 

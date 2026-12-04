@@ -54,7 +54,9 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - Domicilio: primero se carga el pedido; al enviarlo se piden dirección, indicaciones especiales, nombre y teléfono (en ese orden).
 - Cocina ve del domicilio solo nombre y dirección. Caja ve los 4 datos junto a la línea de tiempo.
 - Cocina: secciones ENTRADAS · PROTEÍNAS con acompañamientos · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR; cada plato exactamente como va armado; botón DESPACHAR con color por tiempo; las rondas posteriores van en ADICIONALES con «Ya servido».
-- «Registrar Pago» (vista `solicitudes`; antes «Caja» y «Estado de solicitudes») cobra sin salir del módulo; «Resumen domicilios» lleva el efectivo por domiciliario con «💵 Pago recibido».
+- «Registrar Pago» (vista `solicitudes`; antes «Caja» y «Estado de solicitudes») cobra sin salir del módulo (desde la línea de tiempo; ya no hay botón «Cobrar aquí»). Su resumen sale como cocina (`bloquesCocina`, sin precios) con un solo botón azul «Ver/Editar pedido».
+- Cobro rápido por partes (v1.116): cada unidad se marca y se paga aparte (`vales.parciales`: {n, keys "ix.k", valor, medio, credito?}); movimiento `vale-<id>-p<n>`; el ticket pasa a pagado («Dividido», `porPartes`) solo cuando el saldo es $0. «TOTALIZAR CUENTA» paga todo o lo que falta. Con parciales no se edita el ticket y solo admin anula (anula también sus movimientos y cargos de crédito). El modal viejo «Dividir cuenta» ya no se ofrece.
+- Clientes de domicilio: búsqueda por nombre/teléfono/dirección/WhatsApp; varias direcciones (`clientes.dirs`, la última primero), `pedidos` y `ultimoPedido`. Id del cliente = teléfono, o `wa-<usuario>` si no hay número, o `n-<nombre>`. El campo `tel` guarda el número o el usuario de WhatsApp. Dos direcciones = dos pedidos, con «Mismo cliente, otra dirección» en Nuevo pedido. Resumen domicilios muestra nombre, dirección, indicaciones y teléfono en cada domicilio. «Resumen domicilios» lleva el efectivo por domiciliario con «💵 Pago recibido».
 - «Editar pedidos»: se editan hasta que se envían a caja.
 
 **Otros módulos**
