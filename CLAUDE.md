@@ -8,7 +8,7 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - **Publicación:** GitHub Pages → https://admincasarosada.github.io/appcasarosada/ (se publica solo al hacer push a `main`).
 - **Datos y usuarios:** Firebase (Firestore + Authentication). Reglas en `firestore.rules`; se publican solas con la Action «Publicar reglas de Firebase» (secreto `FIREBASE_SERVICE_ACCOUNT`).
 - **Avisos push:** Cloudflare Worker en `push/` (Action «Servidor de notificaciones»; secretos `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
-- `GUIA.md` es la guía de instalación original (noviembre): **está desactualizada**; no tomarla como fuente de cómo funciona hoy.
+- `GUIA.md` es la guía de uso para el equipo (reescrita el 02/12/2026, v1.114). Si cambia cómo se usa algo, actualizarla también.
 
 ## Reglas de seguridad (no negociables)
 
