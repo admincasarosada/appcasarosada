@@ -14,7 +14,7 @@ App del **Restaurante Casa Rosada Xuacha** para tomar pedidos, despachar en coci
 | Rol | Qué hace |
 |---|---|
 | **Administrador** | Todo: menú, precios, usuarios, permisos, caja, cuentas, reportes, publicar menú. |
-| **Caja** | Toma pedidos, cobra, resumen de domicilios, arqueo, ingresos y egresos, apertura y cierre, reportes, publicar menú. |
+| **Caja** | Toma pedidos, cobra, resumen de domicilios, arqueo, Caja del día, ingresos y egresos, reportes, publicar menú. |
 | **Mesero** | Nuevo pedido, Mis pendientes y Editar pedidos. |
 | **Cocina** | Pantalla de cocina y «Se acabó». |
 
@@ -103,11 +103,14 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 ## Dinero
 
-- **Ingresos y egresos** (admin y caja):
-  - Registra todo lo que entra y sale, por cuenta.
-  - Cada cobro en caja se registra solo.
-  - Las provisiones («Por ejecutar») muestran el saldo proyectado.
-- **Apertura y cierre:** saldo inicial del día, arqueo y cierre.
+- **Caja del día** (admin y caja): todo el dinero del día en un solo lugar.
+  - Arriba siempre se ve cuánto **debe haber** en la caja y en Davivienda, y el resultado del día.
+  - **1. Apertura:** al abrir, contar el efectivo con el arqueo y escribir lo del banco. Si no coincide con lo que dejó el último cierre, la app avisa (por ejemplo, si se sacó algo de la base sin registrar).
+  - **2. Salidas y entradas:** toda plata que salga (así sea poquita) va con «➖ Salida de dinero»: valor, de dónde sale (caja o banco), en qué se gastó (Compras de cocina, Gas y servicios, Transporte y domicilios, Aseo y desechables, Adelanto de turno, Otros), detalle y quién. Lo que entre y no sea venta va con «➕ Entrada de dinero» (aporte a la caja, evento, arriendo, otro). Las ventas y los abonos de créditos entran solos. «🔁 Pasar dinero entre caja y banco» para consignaciones o retiros (no es gasto ni ingreso). Cada registro se puede corregir con ✏️ el mismo día; solo admin anula (✕).
+  - **3. Turnos:** marcar quién trabajó hoy; la app suma los turnos, descuenta los adelantos y dice si **alcanza** con el efectivo, si hay que usar el banco o si no alcanza. «Pagar turnos» registra los pagos.
+  - **4. Cierre:** contar caja y banco (sin ver la cifra esperada en la casilla). La app muestra si **cuadra** o cuánto falta o sobra, el resultado del día y la **base para mañana**.
+  - **Resumen para Leidy:** texto listo para copiar o enviar por WhatsApp. Abajo, los últimos 7 días (ventas, salidas, resultado, cuadre y base).
+- **Ingresos y egresos** (admin y caja): historial completo, filtros, Excel y provisiones («Por ejecutar»).
 - **Mis cuentas** (solo admin):
   - Hoja diaria con los saldos de efectivo y bancos.
   - Las provisiones (cuentas por pagar) no descuentan hasta marcarlas «✓ Pagada».

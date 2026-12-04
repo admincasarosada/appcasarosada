@@ -58,6 +58,7 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - «Editar pedidos»: se editan hasta que se envían a caja.
 
 **Otros módulos**
+- **Caja del día** (vista `cierre`, desde v1.115; antes «Apertura y cierre»): apertura con arqueo (avisa si no coincide con el último cierre), botones «➖ Salida / ➕ Entrada de dinero» con categorías fijas (`categoria` en `movimientos`: cocina, servicios, transporte, aseo, adelanto, otros / base, evento, arriendo, otro), «🔁 Pasar entre caja y banco» (`traslado:true`, par de movimientos, no es gasto ni ingreso), turnos con «quién trabajó hoy» (`cierres/{fecha}.trabajan`) y aviso de si alcanza, cierre contado sin cifra prellenada con diferencia, resultado y base para mañana, resumen para Leidy (copiar / WhatsApp) y últimos 7 días. Resultado del día = ventas + otras entradas (sin aportes a la caja) − todas las salidas (incluye turnos y adelantos). Los adelantos cuentan como nómina y se descuentan al pagar turnos.
 - Mis cuentas (solo admin): hoja diaria de efectivo y bancos; provisiones (por pagar) que no mueven el saldo hasta marcarlas «✓ Pagada»; se traen al día siguiente.
 - Pestañas: orden y separadores por usuario (colección `prefs`), sincronizados entre equipos; en PC todas en una sola fila.
 - Publicar menú: formato «Clásico con fotos» con letra grande, tarjetas en blanco pastel, opciones numeradas («Opción 1: …»), tablero «A domicilio» con «Cualquier opción» y especiales por 1/2/3 proteínas, y botones «¡Ven hoy, te esperamos!» / «¡Pídelo ya!» (editables).
