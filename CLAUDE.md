@@ -17,7 +17,7 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - El reseteo de datos se hace solo desde aquí (con respaldo), **nunca** como función de la app, ni siquiera para admin.
 - No leer datos de producción con workflows ni rodear bloqueos de permisos. Los logs de las Actions son públicos: nunca imprimir datos personales.
 - Cada colección nueva necesita su regla en `firestore.rules` (ej. `cuentas` solo admin; `prefs/{uid}` solo el propio usuario).
-- Reinicio de datos (solo si él lo pide y confirma qué se borra): flujo único de GitHub Actions que respalda en `respaldos/<fecha>` y luego borra; se activa subiendo `scripts/reinicio-autorizado.txt` junto con el flujo y el script, y después se quitan los tres en un mismo commit dejando la constancia en `scripts/reinicio-resultado.json` (ver historial: reinicios del 22/11, 23/11 y 02/12/2026). El último dejó en blanco operación, menús, Mis cuentas, clientes, créditos y carta; conservó usuarios, mesas, datos del negocio, pestañas y fotos de platos.
+- Reinicio de datos (solo si él lo pide y confirma qué se borra): flujo único de GitHub Actions que respalda en `respaldos/<fecha>` y luego borra; se activa subiendo `scripts/reinicio-autorizado.txt` junto con el flujo y el script, y después se quitan los tres en un mismo commit dejando la constancia en `scripts/reinicio-resultado.json` (ver historial: reinicios del 22/11, 23/11 y 02/12/2026). El último dejó en blanco operación, menús, Mis cuentas (módulo ya eliminado), clientes, créditos y carta; conservó usuarios, mesas, datos del negocio, pestañas y fotos de platos.
 
 ## Cómo se hace cada cambio
 
@@ -54,11 +54,11 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - Domicilio: primero se carga el pedido; al enviarlo se piden dirección, indicaciones especiales, nombre y teléfono (en ese orden).
 - Cocina ve del domicilio solo nombre y dirección. Caja ve los 4 datos junto a la línea de tiempo.
 - Cocina: secciones ENTRADAS · PROTEÍNAS con acompañamientos · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR; cada plato exactamente como va armado; botón DESPACHAR con color por tiempo; las rondas posteriores van en ADICIONALES con «Ya servido».
-- «Caja» (antes «Estado de solicitudes») cobra sin salir del módulo; «Resumen domicilios» lleva el efectivo por domiciliario con «💵 Pago recibido».
+- «Registrar Pago» (vista `solicitudes`; antes «Caja» y «Estado de solicitudes») cobra sin salir del módulo; «Resumen domicilios» lleva el efectivo por domiciliario con «💵 Pago recibido».
 - «Editar pedidos»: se editan hasta que se envían a caja.
 
 **Otros módulos**
 - **Caja del día** (vista `cierre`, desde v1.115; antes «Apertura y cierre»): apertura con arqueo (avisa si no coincide con el último cierre), botones «➖ Salida / ➕ Entrada de dinero» con categorías fijas (`categoria` en `movimientos`: cocina, servicios, transporte, aseo, adelanto, otros / base, evento, arriendo, otro), «🔁 Pasar entre caja y banco» (`traslado:true`, par de movimientos, no es gasto ni ingreso), turnos con «quién trabajó hoy» (`cierres/{fecha}.trabajan`) y aviso de si alcanza, cierre contado sin cifra prellenada con diferencia, resultado y base para mañana, resumen para Leidy (copiar / WhatsApp) y últimos 7 días. Resultado del día = ventas + otras entradas (sin aportes a la caja) − todas las salidas (incluye turnos y adelantos). Los adelantos cuentan como nómina y se descuentan al pagar turnos.
-- Mis cuentas (solo admin): hoja diaria de efectivo y bancos; provisiones (por pagar) que no mueven el saldo hasta marcarlas «✓ Pagada»; se traen al día siguiente.
+- «Mis cuentas» se eliminó de la app (v1.115.1): todo el control de dinero va en «Caja del día». La colección `cuentas` y su regla quedan sin uso (los datos viejos no se borraron).
 - Pestañas: orden y separadores por usuario (colección `prefs`), sincronizados entre equipos; en PC todas en una sola fila.
 - Publicar menú: formato «Clásico con fotos» con letra grande, tarjetas en blanco pastel, opciones numeradas («Opción 1: …»), tablero «A domicilio» con «Cualquier opción» y especiales por 1/2/3 proteínas, y botones «¡Ven hoy, te esperamos!» / «¡Pídelo ya!» (editables).

@@ -93,7 +93,7 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 ## Caja
 
-- **Caja:** muestra cada pedido con su línea de tiempo según el servicio, quién lo tomó y lo que se sirvió en cada plato.
+- **Registrar Pago** (antes «Caja»): muestra cada pedido con su línea de tiempo según el servicio, quién lo tomó y lo que se sirvió en cada plato.
   - Se cobra sin salir de la pantalla.
   - «N por cobrar» filtra los listos para cobrar.
   - En los domicilios se ven dirección, indicaciones, nombre y teléfono para copiarlos.
@@ -111,10 +111,6 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
   - **4. Cierre:** contar caja y banco (sin ver la cifra esperada en la casilla). La app muestra si **cuadra** o cuánto falta o sobra, el resultado del día y la **base para mañana**.
   - **Resumen para Leidy:** texto listo para copiar o enviar por WhatsApp. Abajo, los últimos 7 días (ventas, salidas, resultado, cuadre y base).
 - **Ingresos y egresos** (admin y caja): historial completo, filtros, Excel y provisiones («Por ejecutar»).
-- **Mis cuentas** (solo admin):
-  - Hoja diaria con los saldos de efectivo y bancos.
-  - Las provisiones (cuentas por pagar) no descuentan hasta marcarlas «✓ Pagada».
-  - Con «Traer saldos del día anterior» se pasan los saldos y las provisiones pendientes.
 - **Créditos** (solo admin): clientes que pagan después.
 - **Reportes:** ventas por servicio, ticket promedio y movimientos.
 
