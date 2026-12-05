@@ -82,7 +82,7 @@ service cloud.firestore {
         // Cajero: cobrar (no puede anular ni reabrir)
         || (tieneRol(['cajero']) && resource.data.estado == 'abierto'
             && request.resource.data.estado in ['abierto', 'pagado']
-            && cambia(['items', 'total', 'ronda', 'actualizado', 'cocinaEstado', 'enviado', 'pidioCuenta', 'estado', 'pago', 'pagoFecha', 'cliente', 'servidoEn', 'servidoPor', 'rondaServida', 'enCaja', 'enCajaEn', 'enCajaPor', 'pagoReportado', 'parciales', 'cambios', 'soporte', 'despachos', 'rondaDespachada', 'salidaEn', 'salidaPor', 'credito', 'creditoIds', 'observaciones', 'cambiosEstado', 'meseroUid', 'meseroNombre']))
+            && cambia(['items', 'total', 'ronda', 'actualizado', 'cocinaEstado', 'enviado', 'pidioCuenta', 'estado', 'pago', 'pagoFecha', 'cliente', 'servidoEn', 'servidoPor', 'rondaServida', 'enCaja', 'enCajaEn', 'enCajaPor', 'pagoReportado', 'parciales', 'cambios', 'soporte', 'despachos', 'rondaDespachada', 'salidaEn', 'salidaPor', 'credito', 'creditoIds', 'observaciones', 'cambiosEstado', 'meseroUid', 'meseroNombre', 'apodo']))
         // Mesero: agregar productos y avisar que pidieron la cuenta, solo con el vale abierto
         || (tieneRol(['mesero']) && resource.data.estado == 'abierto'
             && request.resource.data.estado == 'abierto'
