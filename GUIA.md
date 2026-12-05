@@ -44,6 +44,7 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 - Si un acompañamiento viene en dos versiones, se cargan como dos filas (ej. «Fetuchini napolitano» y «Fetuchini carbonara»).
 - «⧉ Usar estas entradas / bebidas en todas las opciones» copia las de la opción 1 a las demás, para no escribirlas otra vez.
 - Con «＋» se agregan filas y con «−» se quitan. «Quitar opción» y «＋ Agregar opción» manejan las opciones.
+- Cada entrada y cada acompañamiento necesita su precio «$ adic.». Si falta alguno, el menú no se guarda: sale el aviso y la casilla queda marcada en rojo.
 
 **Especiales a la plancha (hasta 3)**
 - De cada especial solo se escribe la proteína.
