@@ -41,13 +41,15 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 **Menú del día (desde v1.111, «por opciones»)**
 - Hasta 3 opciones; cada una con su proteína, entradas, acompañamientos (con su ensalada) y bebidas del día. Se pueden agregar o quitar filas y opciones.
 - Hasta 3 especiales a la plancha que comparten entradas, acompañamientos (el cliente elige 2 + ensalada) y bebidas.
-- Si piden 2 proteínas de opciones distintas, el plato sale con lo de la primera opción elegida; la segunda se cobra como «proteína adicional».
+- Proteína a elección (v1.123): cada opción puede traer varias proteínas con «＋ Proteína» (`proteinas[g].elige`, nombre generado con `nombreElige`, ej. «Lomo de cerdo, carne de res o pechuga de pollo a la parrilla»). Si dos opciones tienen el mismo nombre, el segundo lleva una marca invisible (\u200b) para no confundirlas en el menú publicado. El plato guarda la proteína elegida en `proteinas` y la opción en `opc`.
+- Una sola proteína por plato en el almuerzo ejecutivo (`MAX_PROT=1`, sin «Doble»). La adicional es un producto de la carta (categoría Adicionales) con nota de cuál. Los especiales a la plancha siguen igual (1, 2 o 3).
+- Variantes de un acompañamiento = filas separadas (ej. «Fetuchini napolitano» / «Fetuchini carbonara»); el mesero toca «Sin» en la que no va. «⧉ Usar estas entradas/bebidas en todas las opciones» (`accion.mdCopiarSec`).
 - Acompañamientos: máximo 2 porciones + 1 ensalada. Botones Agregar / Doble / Adicional / Sin. «×2» en la carga del menú define si se puede pedir doble (ej. la torta no); si no, va como adicional y se cobra aparte.
 - 📸 en cada fila: detalle de cómo se ve el plato, solo para el prompt de imagen (no sale en el menú).
 - Datos: `sopaDe`, `acompDe`, `bebIncDe` marcan la opción (0, 1, 2) o `ESPG` (8) = especiales. Menús anteriores sin esos campos se leen como comunes.
 
 **Precios**
-- Un solo precio por cosa (el de mesa). Almuerzo base + proteína adicional; especial + especial adicional (por cada uno de más); precio adicional propio de cada entrada y de cada acompañamiento. La bebida del día no tiene costo y se puede repetir.
+- Un solo precio por cosa (el de mesa). Almuerzo base (la proteína adicional ya no se carga en el menú desde v1.123: va como producto de la carta); especial + especial adicional (por cada uno de más); precio adicional propio de cada entrada y de cada acompañamiento. La bebida del día no tiene costo y se puede repetir.
 - Domicilio e icopor: cargo por almuerzo (campo «Cargo por almuerzo» del menú, $2.000). La sección vieja «Recargos por almuerzo» de Datos del negocio se retiró (v1.114); `recargos()` solo queda para leer menús antiguos. Si el pedido no lleva almuerzo, se cobra una sola vez por pedido (línea automática). Para llevar en plato: sin cargo. El icopor ya va incluido en el cargo.
 
 **Pedidos y servicio**

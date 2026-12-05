@@ -40,6 +40,9 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 **Opciones (hasta 3)**
 - Cada opción tiene su proteína, sus entradas, sus acompañamientos (con su ensalada) y sus bebidas del día.
+- Con «＋ Proteína» una opción puede traer varias proteínas para que el cliente escoja una (ej. lomo de cerdo, carne de res o pechuga a la parrilla). Dos opciones pueden tener las mismas proteínas.
+- Si un acompañamiento viene en dos versiones, se cargan como dos filas (ej. «Fetuchini napolitano» y «Fetuchini carbonara»).
+- «⧉ Usar estas entradas / bebidas en todas las opciones» copia las de la opción 1 a las demás, para no escribirlas otra vez.
 - Con «＋» se agregan filas y con «−» se quitan. «Quitar opción» y «＋ Agregar opción» manejan las opciones.
 
 **Especiales a la plancha (hasta 3)**
@@ -53,7 +56,7 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 **Precios**
 - Un solo precio por cosa, sin importar el servicio.
-- Almuerzo (cualquier opción) y proteína adicional, que se cobra por la 2.ª proteína o por la porción doble.
+- Almuerzo (cualquier opción). La proteína adicional ya no va en el menú del día: es un producto de la carta, en la categoría «Adicionales».
 - Especial y especial adicional, que se suma por cada especial de más.
 - La bebida del día va incluida y se puede repetir sin costo.
 
@@ -73,7 +76,8 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
   - Botones Agregar, Doble, Adicional y Sin.
   - Máximo 2 porciones más la ensalada. Lo que pase de ahí va como adicional, con su precio.
 - Bebida.
-- Si piden 2 proteínas, el plato sale con lo de la primera opción elegida y la segunda se cobra como proteína adicional.
+- Proteína: una sola por plato (se elige la opción y, si trae varias, cuál proteína). Si el cliente quiere otra, se agrega desde la carta el producto «Proteína adicional» (Adicionales) con una nota que diga cuál.
+- Si la opción trae más de 2 acompañamientos (ej. los dos fetuchinis y el pan), se toca «Sin» en el que no va; si no, la app avisa.
 
 **3. Domicilios:**
 - Primero se carga el pedido.
