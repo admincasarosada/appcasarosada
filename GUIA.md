@@ -87,6 +87,8 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 **5. Enviar a caja:** se toca «💵 Enviar a caja» y el pedido pasa de una vez, sin ventana. Si el cliente paga con crédito, eso se elige solo en caja al cobrar (los domiciliarios tampoco reportan crédito).
 
+**6. Cobrar en la entrega (domiciliarios y platos para llevar):** al tocar «Entregado · cerrar» se elige cómo pagó el cliente. Con «📱 QR / llave» sale el QR de Casa Rosada Xuacha y la llave Bre-B **@1014203905**; si se toca el código, se abre en grande, en pantalla completa y con el valor a pagar, para que el cliente lo escanee fácil. Después se toma la foto del comprobante y «Entregado · enviar a caja». El QR funciona aunque haya poca señal. Si algún día cambia la cuenta, el admin sube el nuevo QR en Administración → Datos del negocio.
+
 ## Cocina
 
 - Cada pedido sale en secciones: ENTRADAS · PROTEÍNAS con acompañamientos · BEBIDAS · POSTRES · ADICIONALES · PARA LLEVAR. Cada plato aparece exactamente como va armado.
