@@ -60,6 +60,8 @@ App de pedidos, cocina, caja y cuentas del **Restaurante Casa Rosada Xuacha**. Q
 - «Editar pedidos»: se editan hasta que se envían a caja.
 - «Enviar a caja» va directo, sin ventana (v1.117). El crédito se elige solo en caja al cobrar; los domiciliarios ya no reportan «Crédito» (`PAGOS_DOMI`).
 - Línea de tiempo editable por caja y admin (v1.117, `accion.ltPaso`): cada paso marca (eligiendo persona con `elegirPersona`, y completando los anteriores) o se devuelve (devuelve también los siguientes). Se registra en `vales.cambiosEstado` y sale en la trazabilidad.
+- Corregir datos del ticket (v1.119, `corrDatosHTML` + `accion.corrDato`): caja (ticket abierto) y admin (siempre) corrigen quién tomó (`meseroUid/meseroNombre`), domiciliario (último despacho, `salidaPor`, `pagoReportado.por`), quién recibió de cocina, quién sirvió y el medio reportado (`pagoReportado.medio`). Horas siempre reales. Se registra en `cambiosEstado` con `accion:"corregido"`, antes y después.
+- En el cobro rápido cada plato se describe como en cocina (`descIt` usa `armadoPlato`): lista compacta hacia abajo, sin «Entrada:»/«Bebida:».
 - Cocina tiene la pestaña «Historial» (vista `histcocina`): lo despachado hoy y a quién se entregó, solo el día en curso.
 - Cobro rápido: «Cobrar lo marcado» y «TOTALIZAR CUENTA» lado a lado (`.cb-btns`); el primero siempre visible, apagado si no hay nada marcado.
 
