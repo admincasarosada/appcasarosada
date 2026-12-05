@@ -82,6 +82,7 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 - Acompañamientos: al elegir la opción, los que van quedan en verde con ✓ y «Agregar» marcado. «Agregar» lo vuelve a poner, «Sin» lo quita y «Cambio por» lo cambia por otro acompañamiento del día (nunca por huevo, proteína ni entrada). La porción adicional se agrega desde la carta (Adicionales).
 - Si una opción trae acompañamientos que empiezan con la misma palabra (ej. «Fetuchini napolitano» y «Fetuchini carbonara»), el cliente elige uno: sale «Elija uno» y, al tocar «Agregar» en uno, el otro se quita. Sin elegir, no deja agregar el plato.
 - Sin proteína elegida no deja agregar el plato.
+- **⭐ Pedido especial** (solo caja y administración): para pedidos grandes por cantidades, por ejemplo «4 cremas, 11 frutas, 1 res con fetuchini napolitano, 10 res, 3 lomos y 1 pechuga de la opción 2, 1 cambio de jugo por agua». Se escribe cuántos de cada cosa y abajo sale el resumen con el total. Cada plato se cobra al precio del almuerzo del día y llega a cocina armado como un almuerzo normal, con la nota «⭐ Pedido especial · cliente». Los cambios de bebida no tienen costo. Reemplazó al «Cliente especial».
 - Los especiales a la plancha (cuando hay) se abren con el botón «⭐ Especial a la plancha», debajo de las opciones.
 
 **3. Domicilios:**
