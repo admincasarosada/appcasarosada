@@ -101,6 +101,7 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 - **Registrar Pago** (antes «Caja»): muestra cada pedido con su línea de tiempo según el servicio, quién lo tomó y lo que se sirvió en cada plato.
   - Se cobra sin salir de la pantalla.
+  - Cada pedido sale en una tarjeta compacta: arriba una franja de color según el estado (mesa o cliente, quién tomó, tiempo, total y «Ver/Editar pedido»), luego la línea de tiempo y el resumen en columnas (entradas, proteínas con sus acompañamientos, bebidas, postres).
   - Caja y admin pueden actualizar cualquier paso de la línea de tiempo (por ejemplo, si el mesero está ocupado y el cliente ya va a pagar): se toca el paso («👆 Toque para actualizar estado») y se elige del personal a quién se entregó, quién lo sirvió o quién lo lleva. Los pasos anteriores que falten se marcan solos. Si un paso se marcó por error, al tocarlo se puede «↩ Devolver» (se devuelven también los que siguen). Todo queda en la trazabilidad.
   - **Corregir datos del ticket** (caja y admin): en el cobro rápido, dentro de «Ver historial de atención», está «✏️ Corregir datos del ticket»: quién tomó el pedido, el domiciliario (o quién lo recibió de cocina y quién lo sirvió) y cómo reportó el pago el domiciliario (ej. dijo «paga más tarde» y era efectivo; también con «✏️ Corregir lo reportado»). Las horas no cambian; cada corrección queda registrada con lo que había y lo que quedó.
   - «N por cobrar» filtra los listos para cobrar.
