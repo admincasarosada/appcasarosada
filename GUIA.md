@@ -14,7 +14,7 @@ App del **Restaurante Casa Rosada Xuacha** para tomar pedidos, despachar en coci
 | Rol | Qué hace |
 |---|---|
 | **Administrador** | Todo: menú, precios, usuarios, permisos, caja, cuentas, reportes, publicar menú. |
-| **Caja** | Toma pedidos, cobra, resumen de domicilios, arqueo, Caja del día, ingresos y egresos, reportes, publicar menú. |
+| **Caja** | Toma pedidos, cobra, resumen de domicilios, arqueo, Caja, publicar menú. |
 | **Mesero** | Nuevo pedido, Mis pendientes y Editar pedidos. |
 | **Cocina** | Pantalla de cocina, «Se acabó» e «Historial». |
 
@@ -112,16 +112,15 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 
 ## Dinero
 
-- **Caja del día** (admin y caja): todo el dinero del día en un solo lugar.
+- **Caja** (admin y caja): todo el dinero del día en un solo lugar, con 4 secciones una debajo de la otra.
   - Arriba siempre se ve cuánto **debe haber** en la caja y en Davivienda, y el resultado del día.
   - **1. Apertura:** al abrir, contar el efectivo con el arqueo y escribir lo del banco. Si no coincide con lo que dejó el último cierre, la app avisa (por ejemplo, si se sacó algo de la base sin registrar).
   - **2. Salidas y entradas:** toda plata que salga (así sea poquita) va con «➖ Salida de dinero»: valor, de dónde sale (caja o banco), en qué se gastó (Compras de cocina, Gas y servicios, Transporte y domicilios, Aseo y desechables, Adelanto de turno, Otros), detalle y quién. Lo que entre y no sea venta va con «➕ Entrada de dinero» (aporte a la caja, evento, arriendo, otro). Las ventas y los abonos de créditos entran solos. «🔁 Pasar dinero entre caja y banco» para consignaciones o retiros (no es gasto ni ingreso). Cada registro se puede corregir con ✏️ el mismo día; solo admin anula (✕).
-  - **3. Turnos:** marcar quién trabajó hoy; la app suma los turnos, descuenta los adelantos y dice si **alcanza** con el efectivo, si hay que usar el banco o si no alcanza. «Pagar turnos» registra los pagos.
+  - **3. Cuentas por pagar:** aquí va todo lo que se paga al final del día. Arriba sale el total por pagar (turnos + cuentas) y si **alcanza**, sin tocar la base mínima de $70.000 que siempre queda en efectivo (botón «💵 Base mínima», informativo); si no alcanza en efectivo, dice cuánto pagar por transferencia. **Turnos:** marcar quién trabajó hoy y «Pagar turnos» (descuenta los adelantos). **Cuentas por pagar:** cuando llega un papelito de cobro (ej. el fruver en la mañana) se registra con «＋ Cuenta por pagar» (a quién se le debe, valor, en qué se gastó, foto opcional); al final del día se paga con «✔ Pagar», eligiendo si sale de la caja o de Davivienda. Lo que no se pague pasa al día siguiente como vencido.
   - **4. Cierre:** contar caja y banco (sin ver la cifra esperada en la casilla). La app muestra si **cuadra** o cuánto falta o sobra, el resultado del día y la **base para mañana**.
   - **Resumen para Leidy:** texto listo para copiar o enviar por WhatsApp. Abajo, los últimos 7 días (ventas, salidas, resultado, cuadre y base).
-- **Ingresos y egresos** (admin y caja): historial completo, filtros, Excel y provisiones («Por ejecutar»).
 - **Créditos** (solo admin): clientes que pagan después.
-- **Reportes:** ventas por servicio, ticket promedio y movimientos.
+- **Reportes** (solo admin): ventas por servicio, medio de pago, quién tomó, atendió y cobró, platos más vendidos, anulados y trazabilidad. Además: dinero del período, **resultado día a día** (ventas, entradas, salidas, turnos, resultado, cuadre y base), en qué se gastó, **todos los movimientos** con filtros (tipo, cuenta, categoría, búsqueda) para corregir (✏️) o anular (✕) los de cualquier día, **Excel** de movimientos y de ventas, y saldos de las cuentas. (Antes estaba la pestaña «Ingresos y egresos»; se quitó.)
 
 ## Publicar menú (admin y caja)
 
