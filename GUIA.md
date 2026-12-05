@@ -79,7 +79,8 @@ En el PC todas las pestañas caben en una sola fila; en el celular la barra se d
 - Las opciones salen una al lado de la otra (en el celular, dos arriba y la tercera debajo). Cada columna va en orden: 1. Entrada · 2. Proteína · 3. Acompañamientos · 4. Bebida. Se toca todo en la columna de la opción que pide el cliente; si se toca la otra, el plato se pasa a esa opción.
 - Proteína: una sola por plato. Si el cliente quiere otra, se agrega desde la carta el producto «Proteína adicional» (Adicionales) con una nota que diga cuál.
 - Acompañamientos: al elegir la opción, los que van quedan en verde con ✓ y «Agregar» marcado. «Agregar» lo vuelve a poner, «Sin» lo quita y «Cambio por» lo cambia por otro acompañamiento del día (nunca por huevo, proteína ni entrada). La porción adicional se agrega desde la carta (Adicionales).
-- Si la opción trae más de 2 acompañamientos (ej. los dos fetuchinis y el pan), se toca «Sin» en el que no va; si no, la app avisa.
+- Si una opción trae acompañamientos que empiezan con la misma palabra (ej. «Fetuchini napolitano» y «Fetuchini carbonara»), el cliente elige uno: sale «Elija uno» y, al tocar «Agregar» en uno, el otro se quita. Sin elegir, no deja agregar el plato.
+- Sin proteína elegida no deja agregar el plato.
 - Los especiales a la plancha (cuando hay) se abren con el botón «⭐ Especial a la plancha», debajo de las opciones.
 
 **3. Domicilios:**
